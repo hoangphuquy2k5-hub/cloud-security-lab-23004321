@@ -1,4 +1,14 @@
 {
   "specVersion": "1.0",
-  "entries": []
+  "entries": [
+    {
+      "identifier": "urn:air:cloud-security-lab-23004321.pages.dev:lab:portfolio",
+      "type": "text/html",
+      "displayName": "Cloud Security Lab Portfolio – Hoàng Phú Quý",
+      "url": "https://cloud-security-lab-23004321.pages.dev/",
+      "representativeQueries": [
+        "Cloud Security Lab Portfolio Hoàng Phú Quý 23004321"
+      ]
+    }
+  ]
 }
