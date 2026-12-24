@@ -1,0 +1,8 @@
+# Cloud Security Lab Portfolio – Hoàng Phú Quý
+
+Trang web tĩnh thực hành Lab 1 môn An toàn Điện toán Đám mây, triển khai trên Cloudflare Pages.
+
+## Thông tin sinh viên
+- Họ và tên: Hoàng Phú Quý
+- MSSV: 23004321
+- Website: https://cloud-security-lab-23004321.pages.dev/
