@@ -1,12 +1,4 @@
 {
   "specVersion": "1.0",
-  "name": "Cloud Security Lab Portfolio – Hoàng Phú Quý",
-  "description": "Trang web tĩnh triển khai trên hạ tầng Cloudflare Pages (Lab 1).",
-  "entries": [
-    {
-      "id": "home",
-      "title": "Trang chủ Portfolio",
-      "url": "https://cloud-security-lab-23004321.pages.dev/"
-    }
-  ]
+  "entries": []
 }
