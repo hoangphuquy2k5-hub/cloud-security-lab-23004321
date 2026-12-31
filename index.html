@@ -3,26 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Cloud Security Lab Portfolio - Thực hành triển khai website tĩnh lên Cloudflare Pages và kiểm tra bảo mật cơ bản.">
+    <meta name="description" content="Cloud Security Lab Portfolio - Thực hành triển khai website tĩnh, IAM và Zero Trust trên Cloudflare Pages.">
     <title>Cloud Security Lab Portfolio – Hoàng Phú Quý</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
-  
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <header class="hero">
         <div class="container">
             <span class="badge">Học phần: An toàn Điện toán Đám mây</span>
             <h1>Cloud Security Lab Portfolio – Hoàng Phú Quý</h1>
-            <p class="subtitle">Trang web tĩnh triển khai trên hạ tầng Cloudflare Pages (PaaS + Edge CDN)</p>
+            <p class="subtitle">Trang web tĩnh triển khai trên hạ tầng Cloudflare Pages (PaaS + Edge CDN + Zero Trust)</p>
+            <div class="hero-actions">
+                <a class="btn btn-light" href="/admin/">Truy cập khu vực nội bộ (/admin/)</a>
+            </div>
         </div>
     </header>
 
     <main class="container main-content">
         <section class="card">
             <h2>1. Thông tin sinh viên thực hiện</h2>
-            <p class="note">Sinh viên thực hiện cá nhân – Lab 1: Triển khai Website tĩnh &amp; Kiểm tra An toàn cơ bản.</p>
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cloudflare/cloudflare-original.svg" alt="Cloudflare" width="48" height="48">
+            <p class="note">Sinh viên thực hiện cá nhân – Lab 1 &amp; Lab 2: IAM &amp; Zero Trust trên Cloudflare Pages.</p>
+            <div class="logo-row">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cloudflare/cloudflare-original.svg" alt="Cloudflare" width="48" height="48">
+            </div>
             <div class="table-wrap">
                 <table>
                     <thead>
@@ -38,7 +42,7 @@
                             <td>1</td>
                             <td>Hoàng Phú Quý</td>
                             <td>23004321</td>
-                            <td>Triển khai Cloud, Kiểm thử bảo mật &amp; Báo cáo</td>
+                            <td>Triển khai Cloud, IAM/Zero Trust, Kiểm thử bảo mật &amp; Báo cáo</td>
                         </tr>
                     </tbody>
                 </table>
@@ -46,7 +50,7 @@
         </section>
 
         <section class="card">
-            <h2>2. Tóm tắt kiến thức Lab Tuần 1</h2>
+            <h2>2. Tóm tắt kiến thức Lab Tuần 1 &amp; Tuần 2</h2>
             <div class="grid-2">
                 <div class="info-box">
                     <h3>Mô hình dịch vụ Cloud</h3>
@@ -57,10 +61,10 @@
                     </ul>
                 </div>
                 <div class="info-box">
-                    <h3>Vai trò của CDN &amp; HTTPS</h3>
+                    <h3>IAM &amp; Zero Trust</h3>
                     <ul>
-                        <li><strong>CDN (Edge Network):</strong> Phân phối nội dung từ máy chủ gần người dùng nhất, giảm độ trễ và chống DDoS.</li>
-                        <li><strong>HTTPS (TLS):</strong> Mã hóa dữ liệu trên đường truyền, xác thực danh tính máy chủ và chống nghe lén (MITM).</li>
+                        <li><strong>Authentication (AuthN):</strong> Xác minh danh tính người dùng qua GitHub OAuth 2.0.</li>
+                        <li><strong>Authorization (AuthZ):</strong> Kiểm tra quyền truy cập tại mỗi request thông qua Middleware (PEP).</li>
                     </ul>
                 </div>
             </div>
@@ -69,7 +73,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>Lab 1 – An toàn Điện toán Đám mây | Sinh viên: Hoàng Phú Quý (23004321)</p>
+            <p>An toàn Điện toán Đám mây | Sinh viên: Hoàng Phú Quý – MSSV: 23004321</p>
         </div>
     </footer>
 </body>
