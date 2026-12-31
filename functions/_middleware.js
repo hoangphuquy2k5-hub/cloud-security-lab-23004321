@@ -204,7 +204,33 @@ export async function onRequest(context) {
         );
     }
 
-    // 3. Authorization (AuthZ): Kiểm tra username trong ALLOWED_USERS
+    // 3. Context check (NV 13): Kiểm tra quốc gia truy cập nếu có cấu hình ALLOWED_COUNTRY
+    const allowedCountriesRaw = (env.ALLOWED_COUNTRY || "").trim();
+    if (allowedCountriesRaw) {
+        const allowedCountries = allowedCountriesRaw
+            .split(",")
+            .map((c) => c.trim().toUpperCase())
+            .filter(Boolean);
+        const userCountry = (request.cf && request.cf.country
+            ? String(request.cf.country).trim().toUpperCase()
+            : "");
+        if (!userCountry || !allowedCountries.includes(userCountry)) {
+            return withAdminSecurityHeaders(
+                new Response(
+                    renderForbiddenPage(
+                        payload.username,
+                        "Truy cập bị từ chối do điều kiện ngữ cảnh (khu vực/quốc gia không nằm trong chính sách ALLOWED_COUNTRY)."
+                    ),
+                    {
+                        status: 403,
+                        headers: { "Content-Type": "text/html; charset=utf-8" }
+                    }
+                )
+            );
+        }
+    }
+
+    // 4. Authorization (AuthZ): Kiểm tra username trong ALLOWED_USERS
     const allowedList = (env.ALLOWED_USERS || "")
         .split(",")
         .map((u) => u.trim().toLowerCase())
@@ -226,7 +252,31 @@ export async function onRequest(context) {
         );
     }
 
-    // 4. Hợp lệ -> cho đi tiếp và gắn đủ 6 Security Headers + Cache-Control: no-store
+    // 5. RBAC (NV 12): Khu vực /admin/quan-tri yêu cầu có tên trong ADMIN_USERS (fail-closed nếu trống)
+    const isQuanTriPath =
+        normalized === "/admin/quan-tri" || normalized.startsWith("/admin/quan-tri/");
+    if (isQuanTriPath) {
+        const adminList = (env.ADMIN_USERS || "")
+            .split(",")
+            .map((u) => u.trim().toLowerCase())
+            .filter(Boolean);
+        if (!adminList.includes(currentUser)) {
+            return withAdminSecurityHeaders(
+                new Response(
+                    renderForbiddenPage(
+                        payload.username,
+                        "Tài khoản của bạn không có vai trò Quản trị (không nằm trong danh sách ADMIN_USERS) để truy cập /admin/quan-tri/."
+                    ),
+                    {
+                        status: 403,
+                        headers: { "Content-Type": "text/html; charset=utf-8" }
+                    }
+                )
+            );
+        }
+    }
+
+    // 6. Hợp lệ -> cho đi tiếp và gắn đủ 6 Security Headers + Cache-Control: no-store
     const res = await next();
     return withAdminSecurityHeaders(res);
 }

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Quản Trị Hệ Thống (/admin/quan-tri) – Hoàng Phú Quý (23004321)</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="container">
+            <span class="badge">RBAC – Quyền Quản trị viên (Admin Only)</span>
+            <h1>Trang Quản Trị Hệ Thống (/admin/quan-tri/)</h1>
+            <p class="subtitle">Chỉ tài khoản nằm trong biến môi trường <code>ADMIN_USERS</code> mới được phép truy cập</p>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <section class="card">
+            <h2>Đã xác minh vai trò Quản trị (Admin)</h2>
+            <p>Bạn đã vượt qua đầy đủ các lớp kiểm soát Zero Trust:</p>
+            <ul>
+                <li><strong>Authentication:</strong> JWT HS256 hợp lệ (<code>cf_lab_session</code>).</li>
+                <li><strong>Context Policy:</strong> Quốc gia truy cập hợp lệ (<code>ALLOWED_COUNTRY</code>).</li>
+                <li><strong>Authorization (RBAC):</strong> Tài khoản thuộc cả <code>ALLOWED_USERS</code> và <code>ADMIN_USERS</code>.</li>
+            </ul>
+            <div class="actions">
+                <a class="btn btn-secondary" href="/admin/">Quay lại khu vực Thành viên (/admin/)</a>
+                <a class="btn btn-danger" href="/api/logout">Đăng xuất</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Lab 02 – IAM &amp; Zero Trust | Sinh viên: Hoàng Phú Quý – MSSV: 23004321</p>
+        </div>
+    </footer>
+</body>
+</html>
